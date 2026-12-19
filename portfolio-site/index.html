@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김민서 포트폴리오</title>
+<meta name="claude:search" content="A one-page developer portfolio for a student aiming to be a data and AI engineer. Visitors scroll through an intro, education, projects and skills, and open each project as a case study that shows the finished web app first, then why it was built and which technologies were used. Swiss timetable look: white, black and signal red with heavy grotesque type. Also known as a resume website or personal portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 디자인: 스위스 시간표. 흰 바탕·검정·시그널 레드, 굵은 그로테스크, 왼쪽 넓은 열에 큰 숫자 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f2f2f2);--grey:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#000,#f2f2f2);--soft:light-dark(#f1f1f1,#1b1b1b);--red:#e4002b;--wide:"Archivo","Pretendard",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Pretendard",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.top b{white-space:nowrap;font:800 17px var(--wide);font-stretch:112%}
+.top nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
+.top nav a{text-decoration:none;padding:10px 10px;font-size:15px;white-space:nowrap}
+.top nav a:hover{color:var(--red)}
+</style>
+<header class="top"><div class="wrap">
+  <b>Kim Minseo</b>
+  <nav aria-label="섹션">
+    <a href="#about">소개</a><a href="#resume">이력</a><a href="#projects">프로젝트</a><a href="#skills">기술</a><a href="#contact">연락</a>
+  </nav>
+</div></header>
+
+<main id="home">
+<style>
+.hero{border-bottom:8px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(40px,7vw,88px)}
+.hero h1{font:850 clamp(44px,7.4vw,96px)/.95 var(--wide);font-stretch:112%;letter-spacing:-.035em}
+.hero h1 .nm{display:inline;font-size:1em;margin:0}
+.hero h1 span{display:block;font-size:.42em;font-weight:700;margin-top:14px;letter-spacing:-.01em;line-height:1.2}
+.hero p.lead{font-size:clamp(18px,2vw,21px);max-width:34em;margin:24px 0 28px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0;border-top:3px solid var(--line);padding-top:16px;font-size:15.5px}
+.facts dt{color:var(--grey)}.facts dd{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--line);text-decoration:none;font-weight:700;font-size:15.5px;background:none;color:inherit;cursor:pointer;font-family:inherit}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.photo{margin:0;align-self:center;justify-self:end;width:min(100%,400px);aspect-ratio:4/5;border:2px solid var(--line);position:relative;background:var(--soft);overflow:hidden}
+.photo .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--grey);font-size:16px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .up{position:absolute;left:12px;bottom:12px;cursor:pointer}.photo .up input{position:absolute;width:1px;height:1px;opacity:0}
+.photo .up:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:860px){.photo{justify-self:start;width:min(100%,320px)}}
+.screen{border:2px solid var(--line);background:var(--bg);align-self:center}
+.screen .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:2px solid var(--line);font-size:13px;color:var(--grey)}
+.screen .bar i{width:10px;height:10px;border-radius:50%;background:var(--soft);border:1.5px solid var(--grey)}
+.screen .bar span{margin-left:8px}
+.screen .body{padding:18px}
+.screen .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.screen .kpis div{border-top:3px solid var(--line);padding-top:6px;font-size:13px;color:var(--grey)}
+.screen .kpis b{display:block;font:800 24px var(--wide);color:var(--ink)}
+.screen .kpis div.hi{border-color:var(--red)}.screen .kpis div.hi b{color:var(--red)}
+.screen svg{width:100%;height:auto;display:block}
+.screen .note{font-size:13px;color:var(--grey);margin-top:8px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="about"><div class="wrap">
+  <div>
+    <h1><span class="nm">김민서</span><span>현장의 불편을 데이터 기반 서비스로 개선하는 산업공학도</span></h1>
+    <p class="lead">매장과 물류 현장에서 생기는 데이터를 모아 예측하고, 그 결과를 사람이 바로 쓸 수 있는 웹 서비스로 만듭니다. 데이터 엔지니어·AI 엔지니어를 목표로 산업공학과 컴퓨터공학을 함께 공부하고 있습니다.</p>
+    <dl class="facts">
+      <dt>학교</dt><dd>가천대학교 산업공학전공 24학번</dd>
+      <dt>이메일</dt><dd id="hmail">ms0501k@naver.com</dd>
+      <dt>주소</dt><dd>경기도 하남시</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn red" href="#projects">프로젝트 보기</a>
+      <a class="btn" href="#contact">연락하기</a>
+    </div>
+  </div>
+  <figure class="photo" id="photo">
+    <div class="ph" id="photoPh">사진 넣을 자리</div>
+    <img id="photoImg" alt="김민서 사진" hidden>
+  </figure>
+</div></section>
+
+<style>
+.sec{padding-block:clamp(48px,7vw,96px);border-bottom:1px solid var(--line)}
+.sec .head{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;margin-bottom:36px;border-top:8px solid var(--line);padding-top:18px}
+.sec h2{font:850 clamp(32px,4.4vw,52px) var(--wide);font-stretch:112%}
+.sec .head p{margin:0;max-width:40em;color:var(--grey);font-size:17px;align-self:end}
+@media(max-width:760px){.sec .head{grid-template-columns:minmax(0,1fr)}}
+.plist{display:grid;gap:0}
+.prow{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);padding:28px 0;border-top:2px solid var(--line);text-decoration:none;color:inherit}
+.prow:last-child{border-bottom:2px solid var(--line)}
+.prow .n{font:850 clamp(48px,6vw,84px)/.85 var(--wide);font-stretch:112%}
+.prow:hover .n,.prow:focus-visible .n{color:var(--red)}
+.prow .appicon{display:block;width:min(100%,96px);height:auto;aspect-ratio:1;margin-top:18px;border-radius:22%}
+@media(max-width:760px){.prow .nw{display:flex;align-items:end;gap:16px}.prow .appicon{width:72px;margin-top:0}}
+.prow h3{font:800 clamp(24px,2.6vw,32px) var(--wide);font-stretch:105%;margin-bottom:8px}
+.prow p{margin:0 0 12px}
+.badge{display:inline-block;font-size:13.5px;font-weight:700;padding:3px 10px;border:2px solid var(--line);margin-right:6px}
+.badge.live{background:var(--red);border-color:var(--red);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13.5px;background:var(--soft);padding:3px 9px}
+.prow .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;align-content:start}
+.prow .meta dt{color:var(--grey)}.prow .meta dd{margin:0}
+.prow .go{grid-column:2/-1;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.prow{grid-template-columns:minmax(0,1fr)}.prow .go{grid-column:auto}}
+</style>
+<style>
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);align-items:start}
+.cv>div{display:grid;gap:clamp(40px,5vw,64px)}
+.cv h2{font:850 clamp(28px,3.4vw,40px) var(--wide);font-stretch:112%;padding-bottom:12px;border-bottom:4px solid var(--line)}
+.cv ul{list-style:none;margin:0;padding:0}
+.cv li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid light-dark(#d6d6d6,#333)}
+.cv time{color:var(--grey);font-size:15px;line-height:1.5}
+.cv b{display:block;font-size:18px;font-weight:700;line-height:1.4}
+.cv small{display:block;color:var(--grey);font-size:15px;margin-top:2px}
+.cv li.lk{grid-template-columns:minmax(0,150px) minmax(0,1fr);align-items:center}
+.cv li.lk span{font-weight:700;font-size:17px}
+.cv li.lk a{font-size:17px;text-underline-offset:4px;overflow-wrap:anywhere}
+@media(max-width:860px){.cv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cv li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="sec" id="resume"><div class="wrap">
+  <div class="cv">
+    <div>
+      <section><h2>학력과 교육이력</h2><ul>
+        <li><time>2024.03 ~ 재학 중</time><div><b>가천대학교 산업공학전공 24학번</b><small>컴퓨터공학 복수전공 준비 중</small></div></li>
+        <li><time>2026.09 ~ 2026.11</time><div><b>삼성전자 데이터 엔지니어 멘토링</b><small>현업 데이터 엔지니어에게 직무와 포트폴리오 방향을 멘토링 받음</small></div></li>
+      </ul></section>
+      <section><h2>경력</h2><ul>
+        <li><time>2026 · 3개월</time><div><b>세무법인세평</b><small>사무보조 · 세무 관련 자료 데이터 분류와 입력</small></div></li>
+        <li><time>2024 · 1년</time><div><b>끝장수학 수학학원</b><small>조교</small></div></li>
+        <li><time>1년</time><div><b>서비스업 아르바이트</b><small>베이커리, 카페, 홀서빙</small></div></li>
+      </ul></section>
+    </div>
+    <div>
+      <section><h2>수상경력</h2><ul>
+        <li><time>2024</time><div><b>데이터 분석 기반 마케팅 서비스 제안</b><small>교내 · 최우수상</small></div></li>
+      </ul></section>
+      <section><h2>자격사항</h2><ul>
+        <li><time>2026.03</time><div><b>ADsP 데이터분석 준전문가</b><small>한국데이터산업진흥원</small></div></li>
+        <li><time>2026.03</time><div><b>컴퓨터활용능력 2급</b><small>대한상공회의소</small></div></li>
+      </ul></section>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="projects"><div class="wrap">
+  <div class="head"><h2>프로젝트</h2><p>각 프로젝트는 완성된 화면을 먼저 보여드리고, 이어서 왜 만들었는지와 어떤 기술로 만들었는지를 순서대로 설명합니다.</p></div>
+  <div class="plist" id="plist"></div>
+</div></section>
+
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.skills section{border-top:3px solid var(--line);padding-top:14px}
+.skills h3{font:800 22px var(--wide);font-stretch:105%;margin-bottom:6px}
+.skills p{margin:0 0 12px;color:var(--grey);font-size:15.5px}
+@media(max-width:760px){.skills{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="skills"><div class="wrap">
+  <div class="head"><h2>기술</h2><p>프로젝트에서 실제로 써 본 기술만 적었습니다.</p></div>
+  <div class="skills">
+    <section><h3>데이터</h3><p>매장 판매 데이터를 정리하고 예측 결과를 저장합니다.</p><div class="tags"><span>Supabase</span><span>PostgreSQL</span><span>Python</span><span>OpenStreetMap</span><span>Open-Meteo API</span><span>수요예측</span></div></section>
+    <section><h3>개발·배포</h3><p>서버와 화면을 만들고 클라우드에 배포합니다.</p><div class="tags"><span>Node.js</span><span>JavaScript</span><span>Leaflet</span><span>Gemini API</span><span>Render</span><span>GitHub Pages</span></div></section>
+    <section><h3>도메인·협업</h3><p>현장 문제를 정의하고 팀과 해결 방향을 맞춥니다.</p><div class="tags"><span>산업공학</span><span>F&amp;B 운영</span><span>경로 최적화</span><span>AI 코딩 도구</span></div></section>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--red);color:#fff;border-bottom:none}
+.contact .head{border-color:#fff}.contact .head p{color:#fff}
+.contact .mail{font:850 clamp(26px,4.6vw,56px) var(--wide);font-stretch:105%;word-break:break-all;display:block;margin-bottom:24px}
+.contact .btn{border-color:#fff;color:#fff}.contact .btn:hover{background:#fff;color:var(--red)}
+.foot{padding-block:28px;font-size:14.5px;color:var(--grey);display:flex;flex-wrap:wrap;gap:12px 28px}
+.foot a{color:var(--ink)}
+</style>
+<section class="sec contact" id="contact"><div class="wrap">
+  <div class="head"><h2>연락</h2><p>인턴십, 프로젝트 협업, 포트폴리오 피드백 모두 환영합니다.</p></div>
+  <span class="mail" id="mail">ms0501k@naver.com</span>
+  <div class="btns">
+    <a class="btn" id="mailto" href="mailto:ms0501k@naver.com">메일 보내기</a>
+    <button class="btn" type="button" id="copy">주소 복사</button>
+  </div>
+</div></section>
+</main>
+
+<style>
+.detail{display:none}
+body.open .detail{display:block}body.open main{display:none}
+.dhead{border-bottom:8px solid var(--line);padding-block:clamp(32px,5vw,64px)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-bottom:18px}
+.dhead h1{font:850 clamp(38px,6vw,80px)/.98 var(--wide);font-stretch:112%;letter-spacing:-.03em;margin:8px 0 16px}
+.dhead .sum{font-size:clamp(18px,2vw,21px);max-width:38em;margin:0}
+.dmeta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:15.5px}
+.dmeta span b{color:var(--grey);font-weight:500;margin-right:8px}
+.step{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding-block:clamp(36px,5vw,64px);border-bottom:2px solid var(--line)}
+.step>header .k{font:850 clamp(56px,7vw,96px)/.85 var(--wide);font-stretch:112%;color:var(--red)}
+.step>header h2{font:800 24px var(--wide);font-stretch:105%;margin-top:10px}
+.step>header p{color:var(--grey);font-size:15px;margin:6px 0 0}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}.step>header{display:flex;gap:16px;align-items:end}.step>header p{display:none}}
+.shot{border:2px solid var(--line)}
+.shot .ph{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:20px;background:var(--soft);color:var(--grey);font-size:15px}
+.shot .ph b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.shot img{display:block;width:100%;height:auto}
+.gallery figure{margin:0}.gallery img{display:block;width:100%;height:auto;border:1px solid var(--line)}.gallery figcaption{font-size:13.5px;color:var(--grey);margin-top:6px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;align-items:start}.phones figure{margin:0}@media(max-width:600px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}}.phones img{display:block;width:100%;height:auto}.phones figcaption,.shot figcaption{font-size:13.5px;color:var(--grey);margin-top:6px}.shot figcaption{padding:8px 12px;border-top:2px solid var(--line);margin:0}
+.gallery div{aspect-ratio:4/3;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;color:var(--grey);font-size:13.5px;text-align:center;padding:8px}
+.sl{border:2px solid var(--line)}
+.promo{margin:0 0 20px;border:2px solid var(--line);background:#000}
+.promo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.promo figcaption{background:var(--bg);border-top:2px solid var(--line);padding:8px 12px;font-size:13.5px;color:var(--grey)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;gap:clamp(18px,3vw,36px);padding:clamp(16px,3vw,32px);align-items:center;margin:0}
+.slide.tall{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.slide img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.slide.tall img{border:0;max-height:620px;width:auto;max-width:100%;margin:0 auto}
+.slide .no{font:800 15px var(--wide);color:var(--red)}
+.slide h3{font:800 clamp(22px,2.4vw,28px) var(--wide);font-stretch:105%;margin:6px 0 10px}
+.slide p{margin:0;max-width:34em}
+.slctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:2px solid var(--line);padding:10px clamp(10px,2vw,16px)}
+.slctl .dots{display:flex;flex-wrap:wrap;gap:6px}
+.slctl .dots button{min-width:44px;min-height:44px;border:2px solid var(--line);background:none;color:inherit;font:700 15px var(--wide);cursor:pointer}
+.slctl .dots button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.slctl .arr{display:flex;gap:6px}
+@media(max-width:700px){.slide.tall{grid-template-columns:minmax(0,1fr)}.slide.tall img{max-height:520px}}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 24px;margin-top:24px}
+.feat div{border-top:2px solid var(--line);padding:12px 0}
+.feat b{display:block;font-size:17px}
+.feat span{color:var(--grey);font-size:15px}
+.why{display:grid;gap:22px;max-width:46em}
+.why h3{font-size:19px;margin-bottom:4px}
+.why p{margin:0}
+.why .goal{border-left:6px solid var(--red);padding-left:18px}
+.dtitle{display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(20px,4vw,48px);margin:8px 0 16px}
+.dtitle h1{margin:0}
+.dtitle .partner{margin:0;max-width:24em;border-left:6px solid var(--red);padding-left:16px;font-weight:700;font-size:clamp(17px,1.8vw,20px);line-height:1.5}
+.stack{width:100%;border-collapse:collapse;font-size:15.5px}
+.stack th{text-align:left;font-weight:700;border-bottom:2px solid var(--line);padding:10px 12px 10px 0}
+.stack td{border-bottom:1px solid var(--grey);padding:12px 12px 12px 0;vertical-align:top}
+.stack td:first-child{font-weight:800}
+.flow{display:flex;flex-wrap:wrap;gap:0;margin-top:32px}
+.flow div{flex:1 1 150px;border:2px solid var(--line);margin:0 -2px -2px 0;padding:14px}
+.flow div:last-child{background:var(--ink);color:var(--bg)}
+.flow b{display:block;font-size:16px}
+.flow span{font-size:14px;opacity:.75}
+.flowcap{font-size:14px;color:var(--grey);margin:10px 0 0}
+.learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.learn h3{font-size:19px;margin-bottom:6px}
+.learn ul{margin:0;padding-left:1.1em}
+@media(max-width:700px){.learn,.gallery{grid-template-columns:minmax(0,1fr)}}
+.draft{font-size:14px;color:var(--grey);margin:0 0 18px;padding:8px 12px;background:var(--soft);display:inline-block}
+.next{padding-block:40px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+<article class="detail" id="detail" aria-live="polite"></article>
+
+<style>
+#edbar{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:calc(100vw - 32px)}
+#edbar[hidden]{display:none}
+#edbar .btn{background:var(--bg)}
+#edbar .btn.red{background:var(--red)}
+#edstat{background:var(--ink);color:var(--bg);padding:10px 14px;font-size:14px;max-width:28em}
+body.editing [data-e]{outline:1.5px dashed var(--red);outline-offset:2px;cursor:text}
+body.editing [data-e]:focus{outline:2.5px solid var(--red);background:light-dark(#fff4f6,#2a0a10)}
+body.editing [data-e].ch{box-shadow:inset 0 -3px 0 light-dark(#ffd0d8,#6a1626)}
+</style>
+<div class="wrap"><footer class="foot"><span>© 2026 김민서</span><span>데이터 엔지니어 · AI 엔지니어 지망</span><a href="#about">맨 위로</a></footer></div>
+
+<script>
+{
+let EDITS={"d-countill~138l6jw": "오늘 매출액과 지난주 같은 요일 대비 증감을 가장 상단에 두어 현재의 매출액과 성과를 보이게 했습니다. 아래 매출 캘린더에서 날짜별 매출과 예상 판매 개수, 정기 휴무·공휴일·이벤트를 한눈에 볼 수 있습니다.", "d-countill~1xpbox5": "개인 브런치 카페는 사장님 한 명이 매출 확인, 주문 응대, 재고와 발주, 홍보를 모두 맡습니다. 프랜차이즈처럼 통합 시스템이 없어서 여러 부 업무들을 한번에 모아줄 시스템이 필요합니다.", "d-countill~6e1mmz": "평소보다 매출이 달라진 메뉴를 찾아 이달의 추천 메뉴와 프로모션을 제안합니다. 메뉴 사진과 설명을 넣으면 앱안에 있는 Gemini가 SNS용 세로 광고 영상을 만들어, 홍보물을 따로 만들 시간이 없는 사장님의 일을 덜어 줍니다.", "d-countill~89ynkl": "현장 조사를 가 실제 매장 배치와 같도록 배치도를 그리고, 위에 테이블별 주문을 띄워 어느 테이블이 기다리는지 바로 보이게 했습니다. 15분 넘게 기다린 테이블은 붉은 색으로 따로 표시하고, 대기 주문 수와 가장 오래 기다린 시간을 위에 요약합니다. (현재는 POS API 연동허가를 받지 못하여, 시연 모드로 주문이 몰리는 상황을 재현하도록 했습니다.)", "d-countill~kurynk": "매출, 주문, 재고, 마케팅은 결국 같은 판매 기록에서 출발합니다. 한 번 들어온 주문과 판매 마감이 매출 집계, 재고 차감, 발주 알림, 매출 진단까지 이어지면 사장님은 한 번만 기록하고 나머지는 앱이 한번에 관리해주는 프로세스를 설계 할 수 있다고 생각했습니다.", "home~4iubp": "수학과목 질문조교 및 학생 관리", "home~euvwwt": "풀스택 개발, 데이터 가공", "d-campus-path~1xi5oov": "배지를 누르면 지도에 그 요일의 경로가 그려지고, 구간마다 도보 시간과 쉬는 시간, 거리, 언덕 경사를 보여줍니다. (+일반 지도와 위성 지도를 바꿔 볼 수 있습니다)", "d-campus-path~1kekp4q": "왜?", "d-campus-path~1xw8wvd": "신입생 시절에 학교 건물들이 어디있었는지 몰라 헤멨던경험과, 현재 졸업 시기가 가까워지는 만큼 졸업 요건에 대해 자주 검색하고 확인하는데, 이 두가지의 불편함을 충족시켜주는 서비스가 있었으면 하는 생각에서 출발했습니다.", "d-campus-path~bj8o9t": "목표 고객", "d-campus-path~2i42c6": "신입생과, 재학생 이 두 목표 고객은 매년 존재하기 때문에 이 어플에 대한 고객유입이 끊이지 않을 것을 기대했습니다. + 복수전공생 (타과 강의 건물에 대한 정보가 미약한 고객)", "d-campus-path~3x44qf": "매학기 학생이 시간표를 짜는 단계에서 위험한 연강을 바로 알아보고, 남은 학기 계획까지 세울 수 있게 하는 것.", "d-campus-path~dtqm4d": "또한 공개 지도 데이터만 사용했을 때는 학교 내에 실제로 있는 길이 적용되지 않아 돌아가는 계산을 하게 되거나 출입구 위치가 명확하지 않았습니다. 그래서 또 다른 데이터를 합쳐 데이터를 완성하니 더 정확한 경로탐색 결과물을 만들 수 있었습니다."}, editing=false, doc=null, ready=false, saving=false, again=false, tmr=null, armed=false;
+let shown=false;
+const SKIP='.n,.k,.go,button,script,style,svg,svg *,.top *,#edbar *,#mail,.photo *';
+let PHOTO=null, assets=null;
+function syncMail(){const m=$("hmail").textContent.trim();$("mail").textContent=m;$("mailto").href="mailto:"+m}
+function syncLinks(){document.querySelectorAll('a.ln').forEach(a=>{const t=a.textContent.trim();a.href=/^https:\/\/\S+\.\S+/.test(t)?t:'#resume'})}
+function showPhoto(){const im=$("photoImg");if(PHOTO){im.src='/_blob/'+encodeURIComponent(PHOTO);im.hidden=false;$("photoPh").hidden=true}else{im.hidden=true;$("photoPh").hidden=false}}
+// ── 프로젝트 내용은 여기만 고치면 됩니다 ─────────────────────────
+const PROJECTS=[
+{
+ id:"countill",icon:"img/countill-icon.png",
+ title:"countill.",
+ one:"개인 브런치 카페를 위한 매장 운영 웹앱. 매출, 테이블 주문, 식자재 재고와 발주, AI 마케팅을 휴대폰 하나로 관리합니다",
+ status:"데모 운영 중",live:true,phone:true,
+ video:{src:"video/countill-promo.mp4",poster:"img/countill-promo-poster.jpg",cap:"홍보영상 · 1분 10초"},
+ partner:"경기도 성남시 위례에 위치한 실제 브런치 카페 사장님과 협력한 프로젝트입니다.",
+ period:"3주",team:"팀 프로젝트 · 4인",role:"앱 풀스택 개발, 데이터 분석",
+ stack:["Node.js","Supabase","Gemini API","Render","모바일 웹앱"],
+ links:[["서비스 열기","https://spring-project-8mz7.onrender.com/"]],
+ gallery:[
+  {src:"img/countill-home.webp",t:"홈 · 매출 현황",d:"오늘 매출액과 지난주 같은 요일 대비 증감을 맨 위에 두었습니다. 아래 매출 캘린더에서 날짜별 매출과 예상 판매 개수, 정기 휴무·공휴일·이벤트를 한눈에 보고, 확인 사항에서 판매 마감 입력 여부와 발주 알림을 바로 확인합니다."},
+  {src:"img/countill-orders.webp",t:"주문 · 테이블 현황",d:"실제 매장 배치도 위에 테이블별 주문을 띄워 어느 테이블이 기다리는지 바로 보이게 했습니다. 15분 넘게 기다린 테이블은 따로 표시하고, 대기 주문 수와 가장 오래 기다린 시간을 위에 요약합니다. 시연 모드로 주문이 몰리는 상황을 재현할 수 있습니다."},
+  {src:"img/countill-stock.webp",t:"식자재 · 재고와 발주",d:"재료 20종의 현재 재고와 소비기한, 입고·폐기·판매 마감을 기록합니다. 최소 재고량보다 적은 재료는 발주 알림으로 모으고, 얼마나 발주하면 되는지 추천 발주량을 계산합니다."},
+  {src:"img/countill-marketing.webp",t:"마케팅 · 매출 진단과 AI 광고",d:"평소보다 매출이 달라진 메뉴를 찾아 이달의 추천 메뉴와 프로모션을 제안합니다. 메뉴 사진과 설명을 넣으면 Gemini가 SNS용 세로 광고 영상을 만들어, 홍보물을 따로 만들 시간이 없는 사장님의 일을 덜어 줍니다."}
+ ],
+ features:[["매출 현황 · 매출 캘린더","오늘 매출액과 지난주 같은 요일 대비 증감, 달력에 날짜별 매출과 예상 판매 개수, 정기 휴무·공휴일·이벤트 표시"],["테이블 주문 현황","매장 배치도 위에 테이블별 주문을 띄우고, 15분 넘게 기다린 테이블을 따로 표시"],["식자재 · 발주 알림","재고와 소비기한, 입고·폐기·판매 마감을 기록하고, 최소 재고량보다 적은 재료의 추천 발주량을 알려 줌"],["매출 진단 · AI 광고","평소보다 매출이 달라진 메뉴를 찾아 프로모션을 추천하고, 메뉴 사진과 설명으로 Gemini가 세로 광고 영상을 만듦"],["매장 계정 · 승인","매장 계정으로 로그인하고, 새 직원 계정은 매장 관리자가 승인해야 사용 가능"]],
+ why:{
+  problem:"개인 브런치 카페는 사장님 한 명이 매출 확인, 주문 응대, 재고와 발주, 홍보를 모두 맡습니다. 프랜차이즈처럼 본사 시스템이 없어서 이 정보가 메모, 엑셀, 머릿속에 흩어지고, 같은 내용을 여러 번 따로 챙기게 됩니다.",
+  insight:"매출, 주문, 재고, 마케팅은 결국 같은 판매 기록에서 출발합니다. 한 번 들어온 주문과 판매 마감이 매출 집계, 재고 차감, 발주 알림, 매출 진단까지 이어지면 사장님은 한 번만 기록하고 나머지는 앱이 정리해 줄 수 있다고 봤습니다.",
+  goal:"전문 인력이 없는 개인 카페 사장님이 휴대폰 하나로 매장 운영 전체를 확인하고 처리하게 하는 것."
+ },
+ how:[
+  ["Supabase","하나로 연결된 DB · 로그인 · 권한","매출, 주문, 식자재, 메뉴를 하나의 PostgreSQL DB에 연결해 저장해서, 한 번 기록한 내용이 홈·주문·식자재·마케팅 화면에 모두 쓰이게 했습니다. 매장 계정 로그인과 직원 승인 같은 권한 관리도 함께 처리합니다."],
+  ["Node.js","서버 · 집계","화면과 같은 JavaScript로 서버까지 만들 수 있어, 팀이 하나의 언어로 3주 안에 전체를 만들기 좋았습니다. 일별 매출, 지난주 대비, 재고 차감과 발주 계산을 서버에서 처리합니다."],
+  ["Gemini API","광고 영상 제작","메뉴 사진과 설명만 넣으면 SNS용 세로 광고 영상을 만들어, 사장님이 홍보물을 따로 만들 필요가 없게 했습니다."],
+  ["모바일 웹앱","휴대폰 사용","앱 설치 없이 링크로 열고 홈 화면에 추가해 앱처럼 씁니다. 매장에서 한 손으로 쓰기 좋게 아래쪽 탭으로 홈·주문·식자재·마케팅을 오갑니다."],
+  ["Render","배포","GitHub에 올리면 자동으로 다시 배포되어 수정 사항을 바로 반영할 수 있습니다."]
+ ],
+ flow:[["주문·판매 마감","매장"],["Supabase 저장","매출·주문·재고"],["Node.js 집계","일별 매출·지난주 비교"],["재고 차감","발주 필요 재료 계산"],["캘린더·발주·마케팅","사장님 확인"]],
+ flowCap:"하루 판매 기록이 매출 집계, 발주 알림, 마케팅 추천으로 이어지는 흐름",
+ lesson:["LLM(Gemini)을 앱에 직접 연동해 본 것은 처음이었습니다. 메뉴 사진으로 릴스 영상을 만드는 기능을 연동하면서, 영상 생성 모델은 영상을 한 번 만들 때마다 드는 비용이 생각보다 커서, 어떻게 해야 적은 비용과 노력으로 고품질 영상을 얻을 수 있을지 많이 고민했습니다.","그래서 영상 디렉터 역할을 하는 시스템 프롬프트(프롬프트 템플릿)를 서버 코드에 미리 작성해 두었습니다. 사용한 영상 모델이 영어를 더 잘 인식해서 템플릿은 영어로 썼고, 카메라 구도·조명·색감·컷 구성과 피해야 할 연출까지 담았습니다. 사장님이 한국어로 짧게 요청하면 먼저 텍스트 모델이 이 템플릿에 맞춰 상세한 영어 프롬프트로 바꾸고, 그다음 영상 모델이 영상을 만드는 2단계 구조로 설계해, 요청을 어떻게 쓰든 일정 수준 이상의 품질이 나오도록 했습니다."]
+},
+{
+ id:"campus-path",icon:"img/campus-icon.png",
+ title:"Campus Path",
+ one:"가천대 시간표를 넣으면 연강 사이에 제시간에 갈 수 있는지 경사와 계단까지 반영해 진단하고, 졸업까지 남은 학점도 계산해 주는 웹앱",
+ status:"데모 운영 중",live:true,
+ period:"2026.10 · 2주",team:"개인 프로젝트",role:"풀스택 1인 개발 · 기획, 데이터 수집·가공, 경로탐색, 화면, 배포",
+ stack:["JavaScript","Leaflet","Python","OpenStreetMap","GitHub Pages"],
+ links:[["서비스 열기","https://kimminseo147-sys.github.io/Campus_path_final/campuspath/"]],
+ gallery:[
+  {src:"img/campus-timetable.webp",t:"시간표 · 연강 진단",d:"과목, 강의동, 시간을 넣으면 연강마다 실제 보행로 기준 도보 시간을 계산해 여유·빠듯·위험 배지를 붙입니다. 위쪽에는 이번 학기 학점과 졸업까지 남은 학점, 주간 도보 시간, 위험 연강 수, 등반 고도, 피로도 등급을 요약합니다."},
+  {src:"img/campus-map.webp",t:"요일별 이동 동선",d:"배지를 누르면 지도에 그날의 경로가 그려지고, 구간마다 도보 시간과 쉬는 시간, 거리, 언덕 경사를 보여 줍니다. 일반 지도와 위성 지도를 바꿔 볼 수 있습니다."},
+  {src:"img/campus-credits.webp",t:"졸업학점 계산기",d:"포털 성적표(xlsx·csv)를 올리면 이수구분별로 자동 분류하고, 전공심화·복수전공·부전공 트랙별로 남은 학점과 미충족 요건을 비교합니다."}
+ ],
+ features:[["연강 이동 진단","실제 보행로 기준 도보 시간을 쉬는 시간과 비교해 여유·빠듯·위험으로 판정"],["요일별 동선 지도","캠퍼스 건물과 보행로 위에 그날의 경로, 구간별 시간·경사·계단 여부 표시"],["주간 요약","주간 도보 시간, 위험 연강 수, 등반 고도, 피로도 등급"],["졸업학점 계산기","포털 성적표(xlsx·csv)를 올리면 이수구분별로 분류하고 전공심화·복수전공·부전공 트랙을 비교"]],
+ why:{
+  problem:"가천대 글로벌캠퍼스는 언덕 위에 있어 경사가 심하고 계단이 많습니다. 지도상 거리만 보고 시간표를 짜면, 쉬는 시간 15분 안에 다음 강의실에 도착하지 못하는 연강이 생깁니다.",
+  insight:"평지 거리 대신 경사와 계단을 반영한 실제 걷는 시간을 계산하면, 수강신청 전에 무리한 연강을 미리 걸러낼 수 있다고 봤습니다. 시간표를 짜는 김에 졸업까지 남은 학점도 같은 화면에서 확인하면 계획이 한 번에 끝납니다.",
+  goal:"학생이 시간표를 짜는 단계에서 위험한 연강을 바로 알아보고, 남은 학기 계획까지 세울 수 있게 하는 것."
+ },
+ how:[
+  ["OpenStreetMap · Overpass","보행로·건물 데이터","인도, 계단, 교내 도로, 건물 출입구까지 담긴 공개 지도 데이터라 실제 걷는 길을 그래프로 만들 수 있었습니다."],
+  ["Python","보행망 그래프 생성","원본 GeoJSON을 노드·간선 그래프로 바꾸고, 끊긴 조각은 버린 뒤 건물 출입구를 가장 가까운 길에 연결하는 전처리를 스크립트로 자동화했습니다."],
+  ["Dijkstra 알고리즘","최단 시간 경로","거리가 아니라 걸리는 시간을 가중치로 두고, 출발 건물의 모든 출입구에서 도착 건물의 모든 출입구까지 가장 빠른 길을 찾습니다."],
+  ["Tobler 보행 함수 · Open-Meteo 고도","경사 반영 도보 시간","경사에 따라 걷는 속도가 달라지는 것을 반영하는 공식으로 구간 속도를 구하고, 계단은 0.55배, 건물 출입은 1분을 더했습니다."],
+  ["Leaflet · Esri 위성 지도","동선 지도","가벼운 오픈소스 지도 라이브러리로 건물 윤곽과 경로를 그리고, 위성 지도로 바꿔 볼 수 있게 했습니다."],
+  ["SheetJS","성적표 업로드","포털에서 받은 xlsx 파일을 브라우저에서 바로 읽어 이수구분별로 분류합니다."],
+  ["HTML · CSS · JavaScript · GitHub Pages","화면과 배포","빌드 과정 없이 브라우저에서 모든 계산이 끝나서 서버 비용 없이 배포했습니다. 입력한 시간표와 학점은 브라우저(localStorage)에만 저장해 개인정보가 서버로 가지 않습니다."]
+ ],
+ lesson:["어플을 구체화하기 전에 실제 가천대 학생 30명을 대상으로 설문조사를 실시해 학생들의 욕구조사를 먼저 시행했습니다. 학생들이 연강 시간별로 몇 분 정도부터 부담을 느끼는지, 현재 수강 시간표를 구성할 때 불편한 점들을 조사해 어플에 적용시키는 과정에서 실제 이용자들의 불편점이 어디서 발생하는지 잘 알 수 있었습니다. 이는 사이트를 개선하는 데에 큰 도움이 되었고, 그로 인해 현실적으로 사용성이 있는 사이트를 만들 수 있었던 것 같습니다.","또한 공개 지도 데이터만 사용했을 때는 학교 내에 실제로 있는 길이 적용되지 않아 돌아가는 계산을 하게 되거나 출입구 위치가 명확하지 않았습니다. 그래서 또 다른 데이터를 합쳐 데이터를 완성하니 더 정확한 경로탐색 결과물이 나왔습니다."]
+}
+];
+// 연락처: 여기만 바꾸면 위의 메일 영역이 함께 바뀝니다
+// ────────────────────────────────────────────────────────────
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const badge=p=>`<span class="badge${p.live?" live":""}">${esc(p.status)}</span>`;
+
+$("plist").innerHTML=PROJECTS.map((p,i)=>`
+<a class="prow" href="#${p.id}">
+  <div class="nw"><span class="n">${i+1}</span>${p.icon?`<img class="appicon" src="${esc(p.icon)}" alt="${esc(p.title)} 앱 아이콘" width="256" height="256">`:""}</div>
+  <div>${badge(p)}<h3 style="margin-top:10px">${esc(p.title)}</h3><p>${esc(p.one)}</p>
+    <div class="tags">${p.stack.map(s=>`<span>${esc(s)}</span>`).join("")}</div></div>
+  <dl class="meta"><dt>기간</dt><dd>${esc(p.period)}</dd><dt>구성</dt><dd>${esc(p.team)}</dd><dt>역할</dt><dd>${esc(p.role)}</dd></dl>
+  <span class="go">결과물과 설명 보기</span>
+</a>`).join("");
+
+const ph=t=>`<div>${esc(t)}</div>`;
+function shots(p){
+  const n=p.gallery.length;
+  return `<div class="sl" data-sl>
+    <div class="track">${p.gallery.map((g,i)=>`<figure class="slide${p.phone?" tall":""}" aria-label="${i+1} / ${n}">
+      <img src="${esc(g.src)}" alt="${esc(g.t)}" ${i?'loading="lazy"':''} width="${p.phone?430:1280}" height="${p.phone?872:800}">
+      <figcaption><span class="no">${i+1} / ${n}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></figcaption></figure>`).join("")}</div>
+    <div class="slctl"><div class="dots">${p.gallery.map((g,i)=>`<button type="button" data-i="${i}" aria-label="${i+1}번째 화면: ${esc(g.t)}" aria-current="${!i}">${i+1}</button>`).join("")}</div>
+      <div class="arr"><button class="btn" type="button" data-d="-1">이전</button><button class="btn red" type="button" data-d="1">다음</button></div></div>
+  </div>`;
+}
+function slider(root){
+  const tr=root.querySelector(".track"),dots=[...root.querySelectorAll(".dots button")],n=dots.length;
+  const at=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+  const go=i=>{i=(i+n)%n;tr.scrollTo({left:i*tr.clientWidth,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+  const mark=()=>{const c=at();dots.forEach((d,i)=>d.setAttribute("aria-current",String(i===c)))};
+  let t;tr.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(mark,80)});
+  root.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.i)go(+b.dataset.i);else if(b.dataset.d)go(at()+ +b.dataset.d)});
+  root._go=d=>go(at()+d);
+}
+addEventListener("keydown",e=>{
+  if(!cur||!/^Arrow(Left|Right)$/.test(e.key))return;
+  if(e.target.closest&&e.target.closest('[contenteditable],input,textarea,select'))return;
+  const sl=document.querySelector("#detail [data-sl]");if(sl&&sl._go){e.preventDefault();sl._go(e.key==="ArrowLeft"?-1:1)}
+});
+function detail(p){
+  const i=PROJECTS.indexOf(p), nx=PROJECTS[(i+1)%PROJECTS.length];
+  return `
+<div class="dhead"><div class="wrap">
+  <a class="back" href="#projects">프로젝트 목록으로</a><br>${badge(p)}
+  <div class="dtitle"><h1>${esc(p.title)}</h1>${p.partner?`<p class="partner">${esc(p.partner)}</p>`:""}</div><p class="sum">${esc(p.one)}</p>
+  <div class="dmeta"><span><b>기간</b>${esc(p.period)}</span><span><b>구성</b>${esc(p.team)}</span><span><b>역할</b>${esc(p.role)}</span></div>
+  <div class="btns">${p.links.map(([t,u],j)=>`<a class="btn${j?"":" red"}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>
+</div></div>
+<div class="wrap">
+  <section class="step"><header><span class="k">1</span><div><h2>결과물</h2><p>화면을 한 장씩 넘겨 보세요.</p></div></header>
+    <div>
+      ${p.video?`<figure class="promo"><video controls playsinline preload="metadata" poster="${esc(p.video.poster)}" src="${esc(p.video.src)}"></video><figcaption>${esc(p.video.cap)}</figcaption></figure>`:""}
+      ${shots(p)}
+    </div></section>
+  <section class="step"><header><span class="k">2</span><div><h2>왜 만들었나</h2><p>현장의 문제와 만든 이유</p></div></header>
+    <div class="why">
+      <div><h3>현장의 문제</h3><p>${esc(p.why.problem)}</p></div>
+      <div><h3>해결 실마리</h3><p>${esc(p.why.insight)}</p></div>
+      <div class="goal"><h3>목표</h3><p>${esc(p.why.goal)}</p></div>
+    </div></section>
+  <section class="step"><header><span class="k">3</span><div><h2>어떤 기술로</h2><p>${p.flow?"기술과 고른 이유, 데이터 흐름":"기술과 고른 이유"}</p></div></header>
+    <div>
+      <table class="stack"><thead><tr><th>기술</th><th>쓰인 곳</th><th>고른 이유</th></tr></thead>
+      <tbody>${p.how.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+      ${p.flow?`<div class="flow">${p.flow.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
+      <p class="flowcap">${esc(p.flowCap)}</p>`:""}
+    </div></section>
+  ${p.lesson?`<section class="step"><header><span class="k">4</span><div><h2>배운 점</h2><p>만들면서 알게 된 것</p></div></header>
+    <div class="why">${p.lesson.map(x=>`<p>${esc(x)}</p>`).join("")}</div></section>`:`<section class="step"><header><span class="k">4</span><div><h2>결과와 배운 점</h2><p>무엇이 남았나</p></div></header>
+    <div class="learn">
+      <div><h3>결과</h3><ul>${p.result.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div><h3>배운 점</h3><ul>${p.learned.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    </div></section>`}
+  <div class="next"><a class="btn" href="#projects">목록으로</a><a class="btn red" href="#${nx.id}">다음 프로젝트: ${esc(nx.title)}</a></div>
+</div>`;
+}
+
+let cur=null;
+function route(){
+  const p=PROJECTS.find(x=>x.id===location.hash.slice(1));
+  document.body.classList.toggle("open",!!p);
+  cur=p;
+  if(p){$("detail").innerHTML=detail(p);deco($("detail"),"d-"+p.id);$("detail").querySelectorAll("[data-sl]").forEach(slider);document.title=p.title+" · 김민서";window.scrollTo(0,0)}
+  else{document.title="김민서 포트폴리오";const t=location.hash&&document.querySelector(location.hash);if(t)t.scrollIntoView()}
+}
+addEventListener("hashchange",route);route();
+
+syncMail();
+$("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("hmail").textContent.trim());e.target.textContent="복사됨"}catch{e.target.textContent=$("hmail").textContent.trim()}});
+// ── 글자 수정 모드: 주인만 보이고, 고친 내용은 이 페이지의 저장소에 남습니다 ──
+// 저장 키는 원래 문장에서 만들어, 페이지 구성이 바뀌어도 고친 내용이 다른 칸으로 밀리지 않습니다
+function hk(s){let h=5381;for(const c of s)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)}
+function fixEdits(){
+  const a='d-countill:33',b='d-countill:35';
+  if(typeof EDITS[a]==='string'&&EDITS[a].startsWith('매출, 주문, 재고, 마케팅은')&&!(b in EDITS)){EDITS[b]=EDITS[a];delete EDITS[a]}
+  Object.keys(EDITS).forEach(k=>{if(!String(EDITS[k]).trim())delete EDITS[k]});
+}
+function deco(root,prefix){
+  let i=0;const seen={};
+  root.querySelectorAll('*').forEach(el=>{
+    if(el.children.length||el.matches(SKIP))return;
+    if(!('d' in el.dataset)){if(!el.textContent.trim())return;el.dataset.d=el.textContent}
+    const old=prefix+':'+(i++),h=hk(el.dataset.d),n=seen[h]=(seen[h]||0)+1;
+    const k=prefix+'~'+h+(n>1?'.'+n:'');
+    if(old in EDITS){if(!(k in EDITS))EDITS[k]=EDITS[old];delete EDITS[old]}
+    el.dataset.e=k;
+    if(el!==document.activeElement)el.textContent=(k in EDITS)?EDITS[k]:el.dataset.d;
+    el.classList.toggle('ch',k in EDITS);
+    if(editing){try{el.contentEditable='plaintext-only'}catch{el.contentEditable='true'}el.spellcheck=false}
+    else el.removeAttribute('contenteditable');
+  });
+}
+function applyAll(){
+  deco(document.querySelector('main'),'home');
+  if(cur)deco($("detail"),"d-"+cur.id);
+  syncMail();syncLinks();showPhoto();
+}
+const stat=t=>{const e=$("edstat");e.hidden=!t;e.textContent=t||""};
+async function save(){
+  if(!doc||!armed)return;
+  if(saving){again=true;return}
+  saving=true;stat("저장 중");
+  try{await doc.set({texts:EDITS,photo:PHOTO});stat(editing?"저장됨. 글자를 눌러 계속 고치세요":"저장됨")}
+  catch(e){stat("저장하지 못했어요. 인터넷 연결을 확인하고 한 글자 더 고쳐 다시 저장하세요")}
+  saving=false;if(again){again=false;save()}
+}
+addEventListener("input",e=>{
+  const el=e.target.closest?.("[data-e]");if(!editing||!el)return;
+  const t=el.textContent;
+  if(t===el.dataset.d||!t.trim())delete EDITS[el.dataset.e];else EDITS[el.dataset.e]=t;
+  el.classList.toggle("ch",el.dataset.e in EDITS);
+  if(el.id==="hmail")syncMail();if(el.closest("a.ln"))syncLinks();
+  clearTimeout(tmr);stat("저장 대기");tmr=setTimeout(save,700);
+},true);
+addEventListener("keydown",e=>{if(editing&&e.key==="Enter"&&e.target.closest?.("[data-e]")){e.preventDefault();e.target.blur()}},true);
+addEventListener("click",e=>{if(editing&&e.target.closest?.("[data-e]")&&e.target.closest("a"))e.preventDefault()},true);
+$("edtoggle")?.addEventListener("click",()=>{
+  editing=!editing;document.body.classList.toggle("editing",editing);
+  $("edtoggle").textContent=editing?"수정 끝내기":"글자 수정";
+  $("edreset").hidden=!editing;$("edreset").textContent="전체 되돌리기";
+  stat(editing?"점선 칸을 눌러 바로 고치세요. 자동으로 저장돼요. 방문자에게는 이 버튼이 보이지 않아요":"");
+  if(!editing){clearTimeout(tmr);save()}
+  applyAll();
+});
+$("edreset")?.addEventListener("click",e=>{
+  const b=e.currentTarget;
+  if(b.textContent!=="정말 되돌릴까요?"){b.textContent="정말 되돌릴까요?";return}
+  EDITS={};PHOTO=null;b.textContent="전체 되돌리기";applyAll();save();
+});
+addEventListener("hashchange",()=>{if(editing)applyAll()});
+$("photoFile")?.addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f||!assets)return;
+  stat("사진 올리는 중");
+  try{const r=await assets.upload(f);PHOTO=r.id;showPhoto();await save()}
+  catch(err){stat("사진을 올리지 못했어요. "+(err?.message||"다른 사진으로 다시 시도해 주세요"))}
+});
+fixEdits();applyAll();
+
+}
+</script>
+</body>
+</html>
