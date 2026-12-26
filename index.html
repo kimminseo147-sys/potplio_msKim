@@ -75,7 +75,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <section class="hero" id="about"><div class="wrap">
   <div>
     <h1><span class="nm">김민서</span><span>현장의 불편을 데이터 기반 서비스로 개선하는 산업공학도</span></h1>
-    <p class="lead">매장과 물류 현장에서 생기는 데이터를 모아 예측하고, 그 결과를 사람이 바로 쓸 수 있는 웹 서비스로 만듭니다. 데이터 엔지니어·AI 엔지니어를 목표로 산업공학과 컴퓨터공학을 함께 공부하고 있습니다.</p>
+    <p class="lead">매장과 물류 현장에서 생기는 데이터를 모아 예측하고, 그 결과를 사람이 바로 쓸 수 있는 웹 서비스로 만들어 본 경험이 있습니다. 데이터에 관심이 많고 현장에 존재하는 문제를 개선하는 과정을 즐깁니다.</p>
     <dl class="facts">
       <dt>학교</dt><dd>가천대학교 산업공학전공 24학번</dd>
       <dt>이메일</dt><dd id="hmail">ms0501k@naver.com</dd>
@@ -135,7 +135,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <div class="cv">
     <div>
       <section><h2>학력과 교육이력</h2><ul>
-        <li><time>2024.03 ~ 재학 중</time><div><b>가천대학교 산업공학전공 24학번</b><small>컴퓨터공학 복수전공 준비 중</small></div></li>
+        <li><time>2024.03 ~ 재학 중</time><div><b>가천대학교 산업공학전공 24학번</b></div></li>
         <li><time>2026.09 ~ 2026.11</time><div><b>삼성전자 데이터 엔지니어 멘토링</b><small>현업 데이터 엔지니어에게 직무와 포트폴리오 방향을 멘토링 받음</small></div></li>
       </ul></section>
       <section><h2>경력</h2><ul>
@@ -277,7 +277,7 @@ body.editing [data-e]{outline:1.5px dashed var(--red);outline-offset:2px;cursor:
 body.editing [data-e]:focus{outline:2.5px solid var(--red);background:light-dark(#fff4f6,#2a0a10)}
 body.editing [data-e].ch{box-shadow:inset 0 -3px 0 light-dark(#ffd0d8,#6a1626)}
 </style>
-<div class="wrap"><footer class="foot"><span>© 2026 김민서</span><span>데이터 엔지니어 · AI 엔지니어 지망</span><a href="#about">맨 위로</a></footer></div>
+<div class="wrap"><footer class="foot"><span>© 2026 김민서</span><a href="#about">맨 위로</a></footer></div>
 
 <script>
 {
@@ -297,7 +297,7 @@ const PROJECTS=[
  status:"실제 매장 데이터 사용",live:true,phone:true,
  video:{src:"video/countill-promo.mp4",poster:"img/countill-promo-poster.jpg",cap:"홍보영상 · 1분 10초"},
  partner:"경기도 성남시 위례에 위치한 실제 브런치 카페 사장님과 협력한 프로젝트입니다.",
- period:"3주",team:"팀 프로젝트 · 4인",role:"앱 풀스택 개발, 데이터 분석",
+ period:"3주",team:"팀 프로젝트 · 4인",method:"바이브 코딩",role:"앱 풀스택 개발, 데이터 분석",
  stack:["Node.js","Supabase","Gemini API","Render","모바일 웹앱"],
  links:[],
  gallery:[
@@ -329,7 +329,7 @@ const PROJECTS=[
  one:"베이커리 매장의 매출 현황, 카톡 재고 보고, 메뉴별 수요예측, 판매 분석을 한 화면에서 관리하는 매장 운영 웹앱",
  status:"실제 매장 데이터 사용",live:true,phone:true,
  partner:"실제 운영 중인 베이커리 매장의 판매 데이터로 만든 프로젝트입니다. 대외비 보호를 위해 매장명과 판매 수치는 모자이크 처리했습니다.",
- period:"3개월",team:"팀 프로젝트",role:"기획, 데이터 전처리, 수요예측 모델, 화면 개발",
+ period:"3개월",team:"팀 프로젝트",method:"바이브 코딩",role:"기획, 데이터 전처리, 수요예측 모델, 화면 개발",
  stack:["JavaScript","EWMA 수요예측","데이터 분석","모바일 웹앱"],
  links:[],
  gallery:[
@@ -360,7 +360,7 @@ const PROJECTS=[
  title:"Campus Path",
  one:"가천대 시간표를 넣으면 연강 사이에 제시간에 갈 수 있는지 경사와 계단까지 반영해 진단하고, 졸업까지 남은 학점도 계산해 주는 웹앱",
  status:"데모",live:true,
- period:"2026.10 · 2주",team:"개인 프로젝트",role:"풀스택 1인 개발 · 기획, 데이터 수집·가공, 경로탐색, 화면, 배포",
+ period:"2026.10 · 2주",team:"개인 프로젝트",method:"바이브 코딩",role:"풀스택 1인 개발 · 기획, 데이터 수집·가공, 경로탐색, 화면, 배포",
  stack:["JavaScript","Leaflet","Python","OpenStreetMap","GitHub Pages"],
  links:[["서비스 열기","https://kimminseo147-sys.github.io/Campus_path_final/campuspath/"]],
  gallery:[
@@ -398,7 +398,7 @@ $("plist").innerHTML=PROJECTS.map((p,i)=>`
   <div class="nw"><span class="n">${i+1}</span>${p.icon?`<img class="appicon" src="${esc(p.icon)}" alt="${esc(p.title)} 앱 아이콘" width="256" height="256">`:""}</div>
   <div>${badge(p)}<h3 style="margin-top:10px">${esc(p.title)}</h3><p>${esc(p.one)}</p>
     <div class="tags">${p.stack.map(s=>`<span>${esc(s)}</span>`).join("")}</div></div>
-  <dl class="meta"><dt>기간</dt><dd>${esc(p.period)}</dd><dt>구성</dt><dd>${esc(p.team)}</dd><dt>역할</dt><dd>${esc(p.role)}</dd></dl>
+  <dl class="meta"><dt>기간</dt><dd>${esc(p.period)}</dd><dt>구성</dt><dd>${esc(p.team)}</dd><dt>방식</dt><dd>${esc(p.method)}</dd><dt>역할</dt><dd>${esc(p.role)}</dd></dl>
   <span class="go">결과물과 설명 보기</span>
 </a>`).join("");
 
@@ -433,7 +433,7 @@ function detail(p){
 <div class="dhead"><div class="wrap">
   <a class="back" href="#projects">프로젝트 목록으로</a><br>${badge(p)}
   <div class="dtitle"><h1>${esc(p.title)}</h1>${p.partner?`<p class="partner">${esc(p.partner)}</p>`:""}</div><p class="sum">${esc(p.one)}</p>
-  <div class="dmeta"><span><b>기간</b>${esc(p.period)}</span><span><b>구성</b>${esc(p.team)}</span><span><b>역할</b>${esc(p.role)}</span></div>
+  <div class="dmeta"><span><b>기간</b>${esc(p.period)}</span><span><b>구성</b>${esc(p.team)}</span><span><b>방식</b>${esc(p.method)}</span><span><b>역할</b>${esc(p.role)}</span></div>
   ${p.links.length?`<div class="btns">${p.links.map(([t,u],j)=>`<a class="btn${j?"":" red"}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>`:""}
 </div></div>
 <div class="wrap">
